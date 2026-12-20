@@ -1,0 +1,11 @@
+{
+  "name": "sql-marketplace-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Relational SQL schema, seed data, analytical window-function queries (ABC, MoM LAG, seller ranking) verified via Node 24 built-in SQLite",
+  "scripts": {
+    "start": "node src/run_analytics.js",
+    "test": "node --test"
+  }
+}
