@@ -1,0 +1,10 @@
+2026-12-20T09:10:01Z 185.10.20.30 GET /api/v1/orders 200 95ms
+2026-12-20T09:10:03Z 185.10.20.30 POST /api/v1/orders/ingest 200 240ms
+2026-12-20T09:10:05Z 185.10.20.30 GET /api/v1/orders 200 110ms
+2026-12-20T09:10:07Z 185.10.20.30 GET /api/v1/reports/summary 200 310ms
+2026-12-20T09:10:08Z 185.10.20.30 GET /api/v1/orders 502 880ms
+2026-12-20T09:10:12Z 91.20.11.4 GET /health 200 12ms
+2026-12-20T09:10:14Z 91.20.11.4 GET /api/v1/unknown 404 35ms
+2026-12-20T09:10:19Z 77.88.55.1 GET /api/v1/orders/export.csv 200 460ms
+2026-12-20T09:10:25Z malformed-entry-ignored
+2026-12-20T09:10:30Z 77.88.55.1 GET /api/v1/reports/summary 500 1120ms
