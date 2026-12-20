@@ -1,0 +1,67 @@
+{
+  "input_rows": 18,
+  "valid_unique_skus": 12,
+  "duplicates_merged_removed": 3,
+  "rejected_error_rows": 3,
+  "warning_flagged_rows": 1,
+  "total_stock_units": 214,
+  "total_inventory_value_rub": 256934.3,
+  "checksum_verified": true,
+  "by_supplier": {
+    "ООО СветПро": {
+      "sku_count": 2,
+      "stock_units": 18,
+      "inventory_value": 42180
+    },
+    "ИП ДекорАрт": {
+      "sku_count": 5,
+      "stock_units": 88,
+      "inventory_value": 85372.5
+    },
+    "ООО ПосудаОпт": {
+      "sku_count": 2,
+      "stock_units": 62,
+      "inventory_value": 54391
+    },
+    "ООО ОфисПлюс": {
+      "sku_count": 3,
+      "stock_units": 46,
+      "inventory_value": 74990.8
+    }
+  },
+  "anomaly_code_counts": {
+    "NEGATIVE_STOCK": 1,
+    "INVALID_PRICE": 1,
+    "MISSING_SKU": 1,
+    "INVALID_PHONE": 1
+  },
+  "duplicate_events": [
+    {
+      "sku": "WB-1001",
+      "dropped_source": "supplier_a.csv",
+      "dropped_date": "2026-12-10",
+      "dropped_price": 1290.5,
+      "kept_source": "supplier_a.csv",
+      "kept_date": "2026-12-15",
+      "kept_price": 1290.5
+    },
+    {
+      "sku": "OZ-2002",
+      "dropped_source": "supplier_b.csv",
+      "dropped_date": "2026-12-17",
+      "dropped_price": 1790,
+      "kept_source": "supplier_b.csv",
+      "kept_date": "2026-12-19",
+      "kept_price": 1790
+    },
+    {
+      "sku": "WB-1005",
+      "dropped_source": "supplier_a.csv",
+      "dropped_date": "2026-12-16",
+      "dropped_price": 1850,
+      "kept_source": "supplier_b.csv",
+      "kept_date": "2026-12-19",
+      "kept_price": 1790
+    }
+  ]
+}

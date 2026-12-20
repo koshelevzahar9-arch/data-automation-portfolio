@@ -1,0 +1,12 @@
+{
+  "name": "api-data-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight REST API gateway for ingesting, validating, normalizing and exporting orders from 1C / WB / Ozon",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test"
+  }
+}

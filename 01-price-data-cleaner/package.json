@@ -1,0 +1,11 @@
+{
+  "name": "price-data-cleaner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated supplier price-list cleaning, deduplication, reconciliation and HTML dashboard generator",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}

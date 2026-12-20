@@ -1,0 +1,5 @@
+﻿severity;source;line;sku;product_name;codes;raw_price;raw_stock;raw_phone
+ERROR;supplier_a.csv;5;wb-1003;Плед вязаный 150x200;NEGATIVE_STOCK;2 400,00;-3;79051112233
+ERROR;supplier_a.csv;6;WB-1004;Набор полотенец (3 шт.);INVALID_PRICE;бесплатно;10;89051112233
+ERROR;supplier_a.csv;8;;Товар без артикула;MISSING_SKU;500;5;+7 (495) 222-33-44
+WARNING;supplier_b.csv;8;OZ-2005;Ваза настольная Mini;INVALID_PHONE;450;3;invalid-phone
