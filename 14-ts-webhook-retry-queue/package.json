@@ -1,0 +1,7 @@
+{
+  "name": "ts-webhook-retry-queue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/queue.test.ts" }
+}

@@ -1,0 +1,37 @@
+{
+  "opening_balance_rub": 50000,
+  "total_inflow_rub": 801000,
+  "total_outflow_rub": 337700,
+  "net_cash_flow_rub": 463300,
+  "closing_balance_rub": 513300,
+  "checksum_verified": true,
+  "by_category": {
+    "in:Выручка WB": 659000,
+    "out:Закупка товара": 210000,
+    "out:Реклама": 69000,
+    "in:Выручка Ozon": 142000,
+    "out:Фулфилмент": 34500,
+    "out:Налоги": 24200
+  },
+  "by_account": {
+    "Расчётный счёт": 566800,
+    "Карта бизнеса": -103500
+  },
+  "by_month": {
+    "2026-10": {
+      "inflow": 185000,
+      "outflow": 120000,
+      "net": 65000
+    },
+    "2026-11": {
+      "inflow": 352000,
+      "outflow": 152500,
+      "net": 199500
+    },
+    "2026-12": {
+      "inflow": 264000,
+      "outflow": 65200,
+      "net": 198800
+    }
+  }
+}

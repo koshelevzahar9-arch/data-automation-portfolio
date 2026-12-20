@@ -1,0 +1,7 @@
+{
+  "name": "ts-invoice-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/demo.ts", "test": "node --test test/invoice.test.ts" }
+}
