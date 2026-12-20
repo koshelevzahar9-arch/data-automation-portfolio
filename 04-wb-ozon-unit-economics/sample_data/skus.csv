@@ -1,0 +1,9 @@
+sku;marketplace;product_name;retail_price_rub;discount_pct;purchase_cost_rub;packaging_rub;commission_pct;logistics_forward_rub;logistics_return_rub;buyout_pct;storage_rub;drr_pct;tax_pct;monthly_orders
+WB-JKT-01;WB;Куртка демисезонная;4990;15;1450;65;24;145;50;45;35;10;6;180
+WB-DRS-02;WB;Платье миди лен;3490;10;920;50;25;120;50;40;28;12;6;260
+WB-MUG-03;WB;Термокружка 450мл;1490;10;420;40;21;95;50;88;18;8;6;520
+WB-LP-04;WB;Лампа настольная LED;2190;5;780;55;22;115;50;85;22;15;6;140
+OZ-BAG-05;Ozon;Рюкзак городской;2890;10;850;55;19;165;95;72;20;9;6;210
+OZ-ORG-06;Ozon;Органайзер для стола;990;5;320;35;18;110;75;90;12;16;6;380
+OZ-CND-07;Ozon;Набор свечей 4 шт;1290;15;310;45;18;115;75;92;14;7;6;410
+OZ-STD-08;Ozon;Подставка для ноутбука;2690;10;950;60;19;160;95;80;20;20;6;95

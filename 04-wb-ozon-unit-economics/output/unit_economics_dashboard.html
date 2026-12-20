@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Юнит-экономика WB / Ozon — Интерактивный калькулятор</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #f1f5f9; color: #0f172a; padding: 26px; line-height: 1.45; }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { color: #64748b; font-size: 13px; margin-bottom: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .val { font-size: 21px; font-weight: 700; margin-top: 4px; }
+  .controls { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+  .ctrl label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 9px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; color: #334155; white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .PROFIT { background: #dcfce7; color: #166534; }
+  .WARNING { background: #fef3c7; color: #92400e; }
+  .LOSS { background: #fee2e2; color: #991b1b; }
+  select, button { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; cursor: pointer; }
+  button:hover { background: #f8fafc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Калькулятор юнит-экономики WB / Ozon</h1>
+  <div class="sub">Интерактивный симулятор цены и ДРР с учётом выкупа, логистики, комиссии, хранения и налога · Захар Кошелев (@Suharik237)</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="controls">
+    <div class="ctrl">
+      <label>Площадка</label>
+      <select id="mpFilter">
+        <option value="ALL">Все площадки</option>
+        <option value="WB">Wildberries</option>
+        <option value="Ozon">Ozon</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label>Симулятор цены: <span id="priceLabel">0%</span></label>
+      <input id="priceShift" type="range" min="-20" max="25" value="0" />
+    </div>
+    <div class="ctrl">
+      <label>Сдвиг ДРР (реклама): <span id="drrLabel">0 п.п.</span></label>
+      <input id="drrShift" type="range" min="-10" max="15" value="0" />
+    </div>
+    <button id="resetBtn">Сбросить</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th><th>МП</th><th>Товар</th><th>Статус</th>
+          <th>Цена</th><th>Себест.</th><th>Лог. с выкупом</th><th>Комиссия</th>
+          <th>Реклама</th><th>Прибыль/шт</th><th>Маржа</th><th>ROI</th><th>Точка безуб.</th><th>Макс. ДРР</th><th>Прибыль/мес</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const RAW = [{"sku":"WB-JKT-01","marketplace":"WB","product_name":"Куртка демисезонная","effective_price_rub":4241.5,"purchase_cost_rub":1450,"packaging_rub":65,"logistics_per_sold_rub":383.33,"storage_rub":35,"commission_rub":1017.96,"ad_cost_rub":424.15,"tax_rub":254.49,"total_costs_rub":3629.93,"net_profit_rub":611.57,"margin_pct":14.42,"roi_pct":42.18,"break_even_price_rub":3222.22,"max_drr_pct":24.42,"monthly_orders":180,"monthly_sales_units":81,"monthly_revenue_rub":343561.5,"monthly_profit_rub":49537.17,"status":"WARNING","_params":{"retail_price_rub":4990,"discount_pct":15,"commission_pct":24,"drr_pct":10,"tax_pct":6,"buyout_pct":45,"fixed_costs_rub":1933.33}},{"sku":"WB-DRS-02","marketplace":"WB","product_name":"Платье миди лен","effective_price_rub":3141,"purchase_cost_rub":920,"packaging_rub":50,"logistics_per_sold_rub":375,"storage_rub":28,"commission_rub":785.25,"ad_cost_rub":376.92,"tax_rub":188.46,"total_costs_rub":2723.63,"net_profit_rub":417.37,"margin_pct":13.29,"roi_pct":45.37,"break_even_price_rub":2408.77,"max_drr_pct":25.29,"monthly_orders":260,"monthly_sales_units":104,"monthly_revenue_rub":326664,"monthly_profit_rub":43406.48,"status":"WARNING","_params":{"retail_price_rub":3490,"discount_pct":10,"commission_pct":25,"drr_pct":12,"tax_pct":6,"buyout_pct":40,"fixed_costs_rub":1373}},{"sku":"WB-MUG-03","marketplace":"WB","product_name":"Термокружка 450мл","effective_price_rub":1341,"purchase_cost_rub":420,"packaging_rub":40,"logistics_per_sold_rub":114.77,"storage_rub":18,"commission_rub":281.61,"ad_cost_rub":107.28,"tax_rub":80.46,"total_costs_rub":1062.12,"net_profit_rub":278.88,"margin_pct":20.8,"roi_pct":66.4,"break_even_price_rub":911.95,"max_drr_pct":28.8,"monthly_orders":520,"monthly_sales_units":458,"monthly_revenue_rub":614178,"monthly_profit_rub":127727.04,"status":"PROFIT","_params":{"retail_price_rub":1490,"discount_pct":10,"commission_pct":21,"drr_pct":8,"tax_pct":6,"buyout_pct":88,"fixed_costs_rub":592.77}},{"sku":"WB-LP-04","marketplace":"WB","product_name":"Лампа настольная LED","effective_price_rub":2080.5,"purchase_cost_rub":780,"packaging_rub":55,"logistics_per_sold_rub":144.12,"storage_rub":22,"commission_rub":457.71,"ad_cost_rub":312.08,"tax_rub":124.83,"total_costs_rub":1895.74,"net_profit_rub":184.76,"margin_pct":8.88,"roi_pct":23.69,"break_even_price_rub":1756.35,"max_drr_pct":23.88,"monthly_orders":140,"monthly_sales_units":119,"monthly_revenue_rub":247579.5,"monthly_profit_rub":21986.44,"status":"WARNING","_params":{"retail_price_rub":2190,"discount_pct":5,"commission_pct":22,"drr_pct":15,"tax_pct":6,"buyout_pct":85,"fixed_costs_rub":1001.12}},{"sku":"OZ-BAG-05","marketplace":"Ozon","product_name":"Рюкзак городской","effective_price_rub":2601,"purchase_cost_rub":850,"packaging_rub":55,"logistics_per_sold_rub":266.11,"storage_rub":20,"commission_rub":494.19,"ad_cost_rub":234.09,"tax_rub":156.06,"total_costs_rub":2075.45,"net_profit_rub":525.55,"margin_pct":20.21,"roi_pct":61.83,"break_even_price_rub":1804.71,"max_drr_pct":29.21,"monthly_orders":210,"monthly_sales_units":151,"monthly_revenue_rub":392751,"monthly_profit_rub":79358.05,"status":"PROFIT","_params":{"retail_price_rub":2890,"discount_pct":10,"commission_pct":19,"drr_pct":9,"tax_pct":6,"buyout_pct":72,"fixed_costs_rub":1191.11}},{"sku":"OZ-ORG-06","marketplace":"Ozon","product_name":"Органайзер для стола","effective_price_rub":940.5,"purchase_cost_rub":320,"packaging_rub":35,"logistics_per_sold_rub":130.56,"storage_rub":12,"commission_rub":169.29,"ad_cost_rub":150.48,"tax_rub":56.43,"total_costs_rub":873.76,"net_profit_rub":66.74,"margin_pct":7.1,"roi_pct":20.86,"break_even_price_rub":829.27,"max_drr_pct":23.1,"monthly_orders":380,"monthly_sales_units":342,"monthly_revenue_rub":321651,"monthly_profit_rub":22825.08,"status":"WARNING","_params":{"retail_price_rub":990,"discount_pct":5,"commission_pct":18,"drr_pct":16,"tax_pct":6,"buyout_pct":90,"fixed_costs_rub":497.56}},{"sku":"OZ-CND-07","marketplace":"Ozon","product_name":"Набор свечей 4 шт","effective_price_rub":1096.5,"purchase_cost_rub":310,"packaging_rub":45,"logistics_per_sold_rub":131.52,"storage_rub":14,"commission_rub":197.37,"ad_cost_rub":76.76,"tax_rub":65.79,"total_costs_rub":840.44,"net_profit_rub":256.06,"margin_pct":23.35,"roi_pct":82.6,"break_even_price_rub":725.39,"max_drr_pct":30.35,"monthly_orders":410,"monthly_sales_units":377,"monthly_revenue_rub":413380.5,"monthly_profit_rub":96534.62,"status":"PROFIT","_params":{"retail_price_rub":1290,"discount_pct":15,"commission_pct":18,"drr_pct":7,"tax_pct":6,"buyout_pct":92,"fixed_costs_rub":500.52}},{"sku":"OZ-STD-08","marketplace":"Ozon","product_name":"Подставка для ноутбука","effective_price_rub":2421,"purchase_cost_rub":950,"packaging_rub":60,"logistics_per_sold_rub":223.75,"storage_rub":20,"commission_rub":459.99,"ad_cost_rub":484.2,"tax_rub":145.26,"total_costs_rub":2343.2,"net_profit_rub":77.8,"margin_pct":3.21,"roi_pct":8.19,"break_even_price_rub":2279.55,"max_drr_pct":23.21,"monthly_orders":95,"monthly_sales_units":76,"monthly_revenue_rub":183996,"monthly_profit_rub":5912.8,"status":"WARNING","_params":{"retail_price_rub":2690,"discount_pct":10,"commission_pct":19,"drr_pct":20,"tax_pct":6,"buyout_pct":80,"fixed_costs_rub":1253.75}}];
+  const fmt = (n) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(n) + ' ₽';
+  const r2 = (n) => Math.round(n * 100) / 100;
+
+  function recompute(item, priceShiftPct, drrShiftPp) {
+    const p = item._params;
+    const price = r2(item.effective_price_rub * (1 + priceShiftPct / 100));
+    const drr = Math.max(0, p.drr_pct + drrShiftPp);
+    const comm = r2(price * p.commission_pct / 100);
+    const ad = r2(price * drr / 100);
+    const tax = r2(price * p.tax_pct / 100);
+    const profit = r2(price - p.fixed_costs_rub - comm - ad - tax);
+    const margin = price > 0 ? r2(profit / price * 100) : 0;
+    const roi = item.purchase_cost_rub > 0 ? r2(profit / item.purchase_cost_rub * 100) : 0;
+    const varPct = (p.commission_pct + drr + p.tax_pct) / 100;
+    const bep = varPct < 1 ? r2(p.fixed_costs_rub / (1 - varPct)) : null;
+    const maxDrr = price > 0 ? r2((price - p.fixed_costs_rub - comm - tax) / price * 100) : 0;
+    const mRev = r2(item.monthly_sales_units * price);
+    const mProfit = r2(item.monthly_sales_units * profit);
+    const status = margin >= 15 ? 'PROFIT' : (margin >= 0 ? 'WARNING' : 'LOSS');
+    return { ...item, price, comm, ad, profit, margin, roi, bep, maxDrr, mRev, mProfit, status };
+  }
+
+  function render() {
+    const mp = document.getElementById('mpFilter').value;
+    const pShift = Number(document.getElementById('priceShift').value);
+    const dShift = Number(document.getElementById('drrShift').value);
+    document.getElementById('priceLabel').textContent = (pShift >= 0 ? '+' : '') + pShift + '%';
+    document.getElementById('drrLabel').textContent = (dShift >= 0 ? '+' : '') + dShift + ' п.п.';
+
+    const rows = RAW
+      .filter((r) => mp === 'ALL' || r.marketplace === mp)
+      .map((r) => recompute(r, pShift, dShift));
+
+    const totRev = rows.reduce((s, r) => s + r.mRev, 0);
+    const totProf = rows.reduce((s, r) => s + r.mProfit, 0);
+    const blended = totRev > 0 ? r2(totProf / totRev * 100) : 0;
+    const profCount = rows.filter((r) => r.status === 'PROFIT').length;
+    const lossCount = rows.filter((r) => r.status === 'LOSS').length;
+
+    document.getElementById('kpis').innerHTML = [
+      ['SKU в выборке', rows.length],
+      ['Выручка / мес', fmt(totRev)],
+      ['Чистая прибыль / мес', fmt(totProf)],
+      ['Средняя маржа', blended + '%'],
+      ['Прибыльные / Убыточные', profCount + ' / ' + lossCount],
+    ].map(([l, v]) => '<div class="kpi"><div class="lbl">' + l + '</div><div class="val">' + v + '</div></div>').join('');
+
+    document.getElementById('tbody').innerHTML = rows.map((r) => (
+      '<tr>' +
+      '<td><strong>' + r.sku + '</strong></td>' +
+      '<td>' + r.marketplace + '</td>' +
+      '<td>' + r.product_name + '</td>' +
+      '<td><span class="badge ' + r.status + '">' + r.status + '</span></td>' +
+      '<td class="num">' + fmt(r.price) + '</td>' +
+      '<td class="num">' + fmt(r.purchase_cost_rub) + '</td>' +
+      '<td class="num">' + fmt(r.logistics_per_sold_rub) + '</td>' +
+      '<td class="num">' + fmt(r.comm) + '</td>' +
+      '<td class="num">' + fmt(r.ad) + '</td>' +
+      '<td class="num"><strong>' + fmt(r.profit) + '</strong></td>' +
+      '<td class="num">' + r.margin + '%</td>' +
+      '<td class="num">' + r.roi + '%</td>' +
+      '<td class="num">' + (r.bep !== null ? fmt(r.bep) : '—') + '</td>' +
+      '<td class="num">' + r.maxDrr + '%</td>' +
+      '<td class="num"><strong>' + fmt(r.mProfit) + '</strong></td>' +
+      '</tr>'
+    )).join('');
+  }
+
+  ['mpFilter', 'priceShift', 'drrShift'].forEach((id) => document.getElementById(id).addEventListener('input', render));
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    document.getElementById('mpFilter').value = 'ALL';
+    document.getElementById('priceShift').value = 0;
+    document.getElementById('drrShift').value = 0;
+    render();
+  });
+  render();
+</script>
+</body>
+</html>

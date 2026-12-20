@@ -1,47 +1,61 @@
 # Портфолио — Захар Кошелев
 
-Практические pet-проекты, демонстрирующие подход к **автоматизации обработки данных, таблиц (Excel / Google Таблицы), интеграциям через API и тестированию**.
+Практические pet-проекты, демонстрирующие подход к **автоматизации обработки данных, таблиц (Excel / Google Таблицы), Telegram-ботам, юнит-экономике маркетплейсов (WB / Ozon), интеграциям через API и автотестированию**.
 
 - **Telegram:** `@Suharik237`
-- **Стек в проектах:** Node.js 24 (ES Modules, без сторонних зависимостей), встроенный тест-раннер `node:test`, CSV (UTF-8 BOM для корректного открытия кириллицы в Excel), REST API / HTTP, JSON, HTML-отчёты.
-- **Принцип работы:** автоматизировать сбор, очистку и сверку данных, но обязательно покрывать крайние случаи тестами и выводить контрольные суммы / реестр аномалий для ручной проверки.
+- **GitHub:** `https://github.com/koshelevzahar9-arch`
+- **Стек в проектах:** Node.js 24 (ES Modules, без сторонних зависимостей), `node:test`, Google Apps Script (`Code.gs`), REST API / HTTP, CSV (UTF-8 BOM для корректного открытия кириллицы в Excel), JSON, интерактивные HTML-дашборды.
+- **Принцип работы:** автоматизировать рутину, но всегда покрывать крайние случаи тестами и выводить контрольные суммы / реестр аномалий для ручной проверки.
 
 ---
 
-## Проекты
+## Проекты (4/4 с автотестами)
 
 ### 1. [`01-price-data-cleaner`](./01-price-data-cleaner)
 Автоматическая очистка, нормализация, дедупликация и сверка «грязных» прайс-листов от разных поставщиков (CSV/Excel).
-
-- Автоматическое определение разделителя (`;` или `,`), снятие UTF-8 BOM.
-- Нормализация артикулов (SKU), цен (`"1 490,50 ₽"` → `1490.5`), остатков, телефонов (`8 (...)` → `+7...`) и категорий.
-- Выявление и удаление дубликатов (с сохранением наиболее свежей/полной записи).
-- Генерация реестра аномалий (`anomalies_report.csv`) и контрольных сумм (`reconciliation_summary.json`).
-- Готовый CSV для Excel (`cleaned_catalog.csv`) и наглядный HTML-дашборд (`dashboard.html`).
+- Автоопределение разделителя (`;` / `,`), снятие UTF-8 BOM, нормализация SKU, смешанных цен, остатков и телефонов.
+- Удаление дублей (приоритет самой свежей записи), реестр аномалий (`anomalies_report.csv`), контрольная сумма и HTML-дашборд (`output/dashboard.html`).
 
 ```powershell
-cd 01-price-data-cleaner
-node --test
-node src/index.js
+node --test 01-price-data-cleaner/test/cleaner.test.js
+node 01-price-data-cleaner/src/index.js
 ```
 
 ### 2. [`02-api-data-gateway`](./02-api-data-gateway)
-Лёгкий HTTP-шлюз данных (REST API) для приёма, валидации, нормализации и выгрузки заказов из разных источников (1С, Wildberries, Ozon).
-
-- `GET /health` — проверка состояния сервиса.
-- `POST /api/v1/orders/ingest` — пакетный приём заказов с валидацией схемы и идемпотентностью (защита от повторной загрузки одного и того же заказа).
-- `GET /api/v1/orders` — список заказов с фильтрацией по источнику и статусу.
-- `GET /api/v1/reports/summary` — сводная аналитика (выручка, себестоимость, маржа, контрольные суммы).
-- `GET /api/v1/orders/export.csv` — выгрузка нормализованных заказов в CSV (UTF-8 BOM для Excel).
+Лёгкий REST API-шлюз данных для приёма, валидации, нормализации и выгрузки заказов из 1С, Wildberries и Ozon.
+- `GET /health`, `POST /api/v1/orders/ingest` (валидация схемы + идемпотентность), `GET /api/v1/orders`, `GET /api/v1/reports/summary`, `GET /api/v1/orders/export.csv`.
 
 ```powershell
-cd 02-api-data-gateway
-node --test
-node src/demo.js
+node --test 02-api-data-gateway/test/gateway.test.js
+node 02-api-data-gateway/src/demo.js
+```
+
+### 3. [`03-telegram-sheets-bot`](./03-telegram-sheets-bot)
+Webhook-ядро Telegram-бота для учёта доходов/расходов с готовым мостом в **Google Таблицы** (`google-apps-script/Code.gs`).
+- Парсинг команд `/start`, `/help`, `/add +15000 фриланс ...`, `/add расход 1200,50 ...`, `/stats`, `/export`.
+- Проверка `X-Telegram-Bot-Api-Secret-Token`, дедупликация `update_id`, контрольная сумма баланса и CSV-выгрузка для Excel.
+
+```powershell
+node --test 03-telegram-sheets-bot/test/bot.test.js
+node 03-telegram-sheets-bot/src/demo.js
+```
+
+### 4. [`04-wb-ozon-unit-economics`](./04-wb-ozon-unit-economics)
+Калькулятор **юнит-экономики Wildberries / Ozon** с интерактивным HTML-симулятором цены и рекламного ДРР.
+- Расчёт логистики с учётом процента выкупа, комиссии, хранения, упаковки, рекламы (ДРР), налога, чистой прибыли, маржи, ROI, точки безубыточности и максимального ДРР.
+- Классификация SKU (`PROFIT` / `WARNING` / `LOSS`), Excel-выгрузка (`output/unit_economics.csv`) и живой дашборд со слайдерами (`output/unit_economics_dashboard.html`).
+
+```powershell
+node --test 04-wb-ozon-unit-economics/test/calculator.test.js
+node 04-wb-ozon-unit-economics/src/index.js
 ```
 
 ---
 
-## Опыт проверки и качества
+## Быстрый запуск всех тестов разом
 
-Оба проекта полностью запускаются локально без установки сторонних пакетов (достаточно Node.js 22+). В каждом есть автоматические модульные и интеграционные тесты (`node --test`).
+```powershell
+node --test 01-price-data-cleaner/test/cleaner.test.js 02-api-data-gateway/test/gateway.test.js 03-telegram-sheets-bot/test/bot.test.js 04-wb-ozon-unit-economics/test/calculator.test.js
+```
+
+Все проекты работают локально на Node.js 22+ без установки сторонних пакетов.

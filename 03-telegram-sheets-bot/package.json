@@ -1,0 +1,12 @@
+{
+  "name": "telegram-sheets-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Telegram Bot webhook core for tracking business income/expenses with Google Sheets Apps Script bridge",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test"
+  }
+}

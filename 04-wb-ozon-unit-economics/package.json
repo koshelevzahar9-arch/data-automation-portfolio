@@ -1,0 +1,11 @@
+{
+  "name": "wb-ozon-unit-economics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wildberries & Ozon unit-economics profit, ROI, break-even and DRR calculator with interactive HTML dashboard",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  }
+}
