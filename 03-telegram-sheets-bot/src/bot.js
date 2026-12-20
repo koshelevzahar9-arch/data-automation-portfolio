@@ -136,7 +136,7 @@ export class FinanceBotEngine {
         ok: true,
         chatId,
         record,
-        reply: `Записано #${record.id}: ${label} ${sign}${record.amount_rub} ₽ · ${record.category}${record.note ? ` (${record.note})` : ''}`,
+        reply: `Записано #${record.id}: ${label} ${sign}${record.amount_rub} ₽, ${record.category}${record.note ? ` (${record.note})` : ''}`,
       };
     }
 
@@ -148,7 +148,7 @@ export class FinanceBotEngine {
         `• Расходы: ${stats.total_expense_rub} ₽`,
         `• Баланс: ${stats.net_balance_rub} ₽`,
         `• Всего записей: ${stats.count}`,
-        `• Сверка: ${stats.checksum_verified ? 'OK ✓' : 'ОШИБКА ✗'}`,
+        `• Сверка: ${stats.checksum_verified ? 'OK' : 'ОШИБКА'}`,
       ];
       return { ok: true, chatId, stats, reply: lines.join('\n') };
     }

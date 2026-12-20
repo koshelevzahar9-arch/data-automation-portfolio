@@ -38,7 +38,7 @@ const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>
 <body style="font-family:'Segoe UI',sans-serif;background:#f1f5f9;padding:26px;color:#0f172a">
 <div style="max-width:900px;margin:0 auto">
   <h1>Управленческий отчёт ДДС (Cash Flow)</h1>
-  <p style="color:#64748b;margin-bottom:18px">Сверка остатков: ${report.checksum_verified ? 'OK ✓' : 'ОШИБКА ✗'} · Захар Кошелев (@Suharik237)</p>
+  <p style="color:#64748b;margin-bottom:18px">Сверка остатков: ${report.checksum_verified ? 'OK' : 'ОШИБКА'}</p>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px">
     <div style="background:#fff;padding:14px;border-radius:8px;border:1px solid #e2e8f0"><div style="font-size:11px;color:#64748b">НАЧАЛЬНЫЙ ОСТАТОК</div><div style="font-size:20px;font-weight:700">${fmt(report.opening_balance_rub)}</div></div>
     <div style="background:#fff;padding:14px;border-radius:8px;border:1px solid #e2e8f0"><div style="font-size:11px;color:#64748b">ПОСТУПЛЕНИЯ</div><div style="font-size:20px;font-weight:700;color:#16a34a">${fmt(report.total_inflow_rub)}</div></div>

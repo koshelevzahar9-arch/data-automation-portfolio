@@ -27,7 +27,7 @@ export function generateDashboardHtml(cleanedRows, anomalies, summary) {
       const pct = Math.round((stats.inventory_value / maxSupplierValue) * 100);
       return `
         <div class="bar-row">
-          <div class="bar-label">${escapeHtml(name)} <span>(${stats.sku_count} SKU · ${stats.stock_units} шт.)</span></div>
+          <div class="bar-label">${escapeHtml(name)} <span>(${stats.sku_count} SKU, ${stats.stock_units} шт.)</span></div>
           <div class="bar-track"><div class="bar-fill blue" style="width:${pct}%"></div></div>
           <div class="bar-value">${escapeHtml(fmtRub(stats.inventory_value))}</div>
         </div>`;
@@ -117,9 +117,9 @@ export function generateDashboardHtml(cleanedRows, anomalies, summary) {
   <header>
     <div>
       <h1>Отчёт очистки и сверки прайс-листов</h1>
-      <div style="color:#64748b;font-size:13px;">Автоматическая нормализация, дедупликация по SKU и контроль качества · Захар Кошелев (@Suharik237)</div>
+      <div style="color:#64748b;font-size:13px;">Нормализация, дедупликация по SKU и контроль качества</div>
     </div>
-    <div class="status">${summary.checksum_verified ? 'Контрольная сумма сошлась ✓' : 'Расхождение контрольной суммы ✗'}</div>
+    <div class="status">${summary.checksum_verified ? 'Контрольная сумма сошлась' : 'Расхождение контрольной суммы'}</div>
   </header>
 
   <div class="kpis">
